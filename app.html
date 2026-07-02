@@ -1,0 +1,65 @@
+<div class="app-layout">
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="logo-section">
+      <span class="logo-icon">☕</span>
+      <div class="logo-text">
+        <h1>Aroma & Co.</h1>
+        <span class="tagline">Interactive Barista Lounge</span>
+      </div>
+    </div>
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button 
+        [class.active]="shopService.activeTab() === 'customer'"
+        (click)="shopService.activeTab.set('customer')"
+        class="nav-tab-btn">
+        🛒 Customer Kiosk
+      </button>
+      <button 
+        [class.active]="shopService.activeTab() === 'barista'"
+        (click)="shopService.activeTab.set('barista')"
+        class="nav-tab-btn relative">
+        🧑‍🍳 Barista Dashboard
+        <span class="badge" *ngIf="activeQueueCount() > 0">
+          {{ activeQueueCount() }}
+        </span>
+      </button>
+      <button 
+        [class.active]="shopService.activeTab() === 'inventory'"
+        (click)="shopService.activeTab.set('inventory')"
+        class="nav-tab-btn relative">
+        📦 Stock Ledger
+        <span class="warning-dot" *ngIf="shopService.lowStockItems().length > 0"></span>
+      </button>
+      <button 
+        [class.active]="shopService.activeTab() === 'analytics'"
+        (click)="shopService.activeTab.set('analytics')"
+        class="nav-tab-btn">
+        📊 Sales Hub
+      </button>
+    </nav>
+    <!-- Header Controls -->
+    <div class="header-controls">
+      <button 
+        (click)="toggleAudio()" 
+        class="audio-toggle-btn"
+        [title]="audioService.isSoundEnabled() ? 'Mute Sounds' : 'Unmute Sounds'">
+        {{ soundIcon() }}
+      </button>
+      <span class="system-time">12:00 PM</span>
+    </div>
+  </header>
+  <!-- Main View Router Container -->
+  <main class="app-content">
+    @if (shopService.activeTab() === 'customer') {
+      <app-customer-kiosk></app-customer-kiosk>
+    } @else if (shopService.activeTab() === 'barista') {
+      <app-barista-dashboard></app-barista-dashboard>
+    } @else if (shopService.activeTab() === 'inventory') {
+      <app-inventory-manager></app-inventory-manager>
+    } @else if (shopService.activeTab() === 'analytics') {
+      <app-analytics-dashboard></app-analytics-dashboard>
+    }
+  </main>
+</div>
